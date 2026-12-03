@@ -13,7 +13,7 @@ auditable criteria, measured evals and guardrails. Brazilian law first
 | [dpa-analyzer](projects/dpa-analyzer/) | Privacy · contract review | AI assistant to analyze Data Processing Agreements (DPA) |
 | [secrecy-guardrail](projects/secrecy-guardrail/) | Legal AI · professional secrecy | Flags what may breach professional secrecy before text goes to an AI tool, local models only ([demo](https://huggingface.co/spaces/fred-ai-lab/guardrail-sigilo)) |
 | [legal-intake-triage](projects/legal-intake-triage/) | Legal Ops · intake | Triage of in-house legal requests with an auditable rubric and a small open model ([demo](https://huggingface.co/spaces/fred-ai-lab/triagem-juridica)) |
-| [calculadora-reforma](projects/calculadora-reforma/) | Tax · reform transition | Educational CBS/IBS transition simulator (2026–2033), static and client-side, sourced to EC 132/2023 and LC 214/2025 |
+| [calculadora-reforma](projects/calculadora-reforma/) | Tax · reform transition | Educational CBS/IBS transition simulator (2026–2033), static and client-side, sourced to EC 132/2023 and LC 214/2025 ([demo](https://lexseed-calculadora.vercel.app)) |
 
 ## Build in public: "Jurídico AI-native em 60 dias"
 

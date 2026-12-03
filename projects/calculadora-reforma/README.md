@@ -28,7 +28,7 @@ python3 -m http.server 8765   # open http://localhost:8765
 node --test tests/*.test.js   # Node 20+
 ```
 
-Deploy: Vercel project with Root Directory `projects/calculadora-reforma`, no build command. Security headers are in `vercel.json`.
+Live: <https://lexseed-calculadora.vercel.app>. Deploy: Vercel project with Root Directory `projects/calculadora-reforma`, no build command. Security headers are in `vercel.json`.
 
 ## Security & Privacy by Design
 
