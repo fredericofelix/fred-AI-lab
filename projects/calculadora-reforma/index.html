@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador da transição CBS/IBS 2026–2033 · fred-AI-lab</title>
+  <meta name="description" content="Simulação educativa da transição da reforma tributária do consumo (CBS e IBS), ano a ano, de 2026 a 2033.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <p class="kicker">fred-AI-lab</p>
+    <h1>Simulador da transição CBS/IBS, 2026–2033</h1>
+    <p class="lead">Quanto de CBS e IBS incide sobre uma operação a cada ano da transição, e como isso se compara à carga de hoje.</p>
+    <p class="warn" role="note"><strong>Simulação educativa.</strong> Não é o motor oficial da Receita Federal e não é consultoria tributária. As alíquotas de referência ainda não estão todas fixadas: os valores padrão são estimativas oficiais e podem ser ajustados.</p>
+  </header>
+
+  <main>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Operação</legend>
+        <label>Valor da operação (R$, sem tributos)
+          <input id="amount" type="number" min="0" step="0.01" value="1000" inputmode="decimal">
+        </label>
+        <label>Tipo
+          <select id="kind">
+            <option value="bem">Bem (mercadoria)</option>
+            <option value="servico">Serviço</option>
+          </select>
+        </label>
+        <label>Regime do item
+          <select id="regime"></select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Carga atual (opcional)</legend>
+        <label>PIS/Cofins efetivo hoje (%)
+          <input id="pisCofins" type="number" min="0" max="100" step="0.01" placeholder="ex.: 9,25">
+        </label>
+        <label><span id="icmsLabel">ICMS</span> efetivo hoje (%)
+          <input id="icmsIss" type="number" min="0" max="100" step="0.01" placeholder="ex.: 18">
+        </label>
+      </fieldset>
+
+      <details>
+        <summary>Premissas (alíquotas de referência)</summary>
+        <label>CBS de referência 2027–2028 (%)
+          <input id="cbs2027" type="number" min="0" max="100" step="0.01">
+        </label>
+        <label>CBS de referência plena, 2029+ (%)
+          <input id="cbsFull" type="number" min="0" max="100" step="0.01">
+        </label>
+        <label>IBS de referência pleno, 2033 (%)
+          <input id="ibsFull" type="number" min="0" max="100" step="0.01">
+        </label>
+      </details>
+    </form>
+
+    <section aria-live="polite">
+      <h2>Resultado ano a ano</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ano</th><th>CBS</th><th>IBS</th><th>PIS/Cofins</th><th id="icmsHead">ICMS</th><th>Carga total</th><th>Total (R$)</th><th>vs. hoje</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="note">2026 é ano de teste: CBS 0,9% e IBS 0,1% são compensáveis com PIS/Cofins e não aumentam a carga. IPI, Imposto Seletivo e regimes específicos ficam fora desta simulação.</p>
+    </section>
+
+    <section class="cta">
+      <h2>Quer isso com o motor oficial da Receita?</h2>
+      <p>Por NCM/NBS e município, com geração e validação do XML de documento fiscal, cálculo em lote e conferência do hash publicado na Portaria Cotec nº 342/2026.</p>
+      <a class="button" href="https://www.linkedin.com/in/fredfelix/" target="_blank" rel="noopener noreferrer">Fale comigo no LinkedIn →</a>
+    </section>
+
+    <section>
+      <h2>O que a versão completa faz</h2>
+      <ul>
+        <li>Roda a <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener noreferrer">calculadora oficial de código aberto da Receita Federal</a> (CBS, IBS e IS, LC 214/2025).</li>
+        <li>Consulta as tabelas oficiais: CST, cClassTrib, NCM, NBS e alíquotas por UF e município.</li>
+        <li>Gera e valida os grupos de tributos no XML de NF-e, NFC-e e NFS-e.</li>
+        <li>Processa itens em lote ou por API, integrado ao fluxo do escritório ou da empresa.</li>
+        <li>Confere se o código em execução é o mesmo publicado, pelo hash da portaria.</li>
+      </ul>
+    </section>
+
+    <section class="sources">
+      <h2>Fontes</h2>
+      <ul>
+        <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" target="_blank" rel="noopener noreferrer">EC 132/2023</a>: ADCT arts. 125 (2026), 126 e 127 (2027–2028), 128 (redução de ICMS/ISS 2029–2032), 129 (extinção em 2033); art. 9º (reduções de 30% e 60%).</li>
+        <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener noreferrer">LC 214/2025</a>: arts. 125 (alíquota zero), 127 (redução de 30%), 128 (redução de 60%), 18 (alíquotas de referência).</li>
+        <li>CBS 2027 de 11,3%: cálculo aprovado pelo TCU em 28/10/2026, pendente de resolução do Senado (<a href="https://garciacont.com.br/artigos/aliquota-cbs-2027-tcu-11-3-ibs-o-que-muda" target="_blank" rel="noopener noreferrer">resumo</a>).</li>
+        <li>Estimativa de longo prazo de 27,91% (IBS 18,70 + CBS 9,21): <a href="https://www.cgibs.gov.br/upload/arquivos/202607/31144942-resoluc-ao-cgibs-n-14-de-29-de-julho-de-2026-proposta-percentual-ibs-cgibs-2027.pdf" target="_blank" rel="noopener noreferrer">Resolução CGIBS nº 14/2026</a>, valor metodológico, não alíquota aplicável.</li>
+      </ul>
+      <p class="note">Simplificações: alíquotas aplicadas sobre o valor informado; o IBS cresce na mesma proporção em que o ICMS/ISS cai; a CBS passa da referência de 2027 para a estimativa plena em 2029. Tudo roda no seu navegador: nada do que você digita é enviado ou guardado.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>fred-AI-lab · <a href="https://github.com/fredericofelix/fred-AI-lab/tree/main/projects/calculadora-reforma" target="_blank" rel="noopener noreferrer">código-fonte</a> · Apache-2.0</p>
+  </footer>
+</body>
+</html>
