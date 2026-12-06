@@ -40,3 +40,5 @@ td.down { color: var(--down); }
 .button:hover { filter: brightness(1.1); }
 a { color: var(--accent); }
 footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+
+.version { margin-top: .5rem; font-size: .85rem; opacity: .75; }

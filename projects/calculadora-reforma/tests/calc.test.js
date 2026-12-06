@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { simulate, nominalRates, DEFAULTS } from "../calc.js";
+import { simulate, nominalRates, DEFAULTS, VERSION } from "../calc.js";
 
 const byYear = (rows) => Object.fromEntries(rows.map((r) => [r.year, r]));
 
@@ -60,4 +60,9 @@ test("delta vs today only when current burden is given", () => {
 test("prototype keys fall back to the general regime", () => {
   const r = simulate({ amount: 100, regime: "__proto__" })[7];
   assert.equal(r.totalRate, 27.91);
+});
+
+test("VERSION is semver with an ISO date", () => {
+  assert.match(VERSION.id, /^\d+\.\d+\.\d+$/);
+  assert.match(VERSION.date, /^\d{4}-\d{2}-\d{2}$/);
 });

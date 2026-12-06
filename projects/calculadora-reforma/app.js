@@ -1,4 +1,4 @@
-import { simulate, REGIMES, DEFAULTS } from "./calc.js";
+import { simulate, REGIMES, DEFAULTS, VERSION } from "./calc.js";
 
 const $ = (id) => document.getElementById(id);
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -58,6 +58,8 @@ function init() {
     $("icmsLabel").textContent = name;
     $("icmsHead").textContent = name;
   });
+  const [y, m, d] = VERSION.date.split("-");
+  $("version").textContent = `Resultado gerado pela versão ${VERSION.id} do simulador (regras de ${d}/${m}/${y}).`;
   $("form").addEventListener("input", render);
   $("form").addEventListener("submit", (e) => e.preventDefault());
   render();

@@ -1,3 +1,6 @@
+// Bump on every change to a rule, rate or default, and add a CHANGELOG.md entry.
+export const VERSION = { id: "1.1.0", date: "2026-12-07" };
+
 // Transition simulator for Brazil's consumption tax reform (CBS/IBS), 2026-2033.
 // Educational simplification. Not the official Receita Federal engine.
 // Every constant below cites the provision it comes from.
